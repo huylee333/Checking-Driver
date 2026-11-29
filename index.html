@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thiết kế giao diện Checking-Driver</title>
+<style>
+body{margin:0;background:#020617;color:#F1F5F9;font-family:'Segoe UI',Roboto,Arial,sans-serif}
+a{color:#93C5FD}a:hover{color:#BFDBFE}
+main{max-width:1600px;margin:0 auto;padding:24px 16px 48px}
+header.page h1{margin:0 0 6px;font-size:26px}
+header.page p{margin:0 0 12px;color:#94A3B8}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{border:1px solid #334155;border-radius:20px;padding:7px 14px;text-decoration:none;background:#111827}
+h2.board{font-size:18px;margin:36px 0 10px}
+.frame{overflow:auto;border:1px solid #1E293B;border-radius:12px}
+.frame>.inner{transform-origin:top left}
+</style>
+</head>
+<body>
+<main>
+<header class="page">
+<h1>Thiết kế giao diện Checking-Driver</h1>
+<p>Bản thiết kế của hệ thống nhận diện hành vi lái xe. Đây là hình thiết kế, các nút không thao tác được; số liệu trong hình là dữ liệu minh hoạ.</p>
+<nav><a href="#ket-qua">1. Màn hình kết quả</a><a href="#ban-dau">2. Màn hình ban đầu</a><a href="#he-thong">3. Hệ thống thiết kế</a><a href="#man-hinh-hep">4. Màn hình hẹp</a></nav>
+</header>
+<section id="ket-qua"><h2 class="board">1. Màn hình kết quả</h2>
+<div class="frame" data-w="1600" data-h="940"><div class="inner">
+<div style="width:1600px;height:940px;box-sizing:border-box;padding:12px;background:#020617;font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#F1F5F9;font-size:13px">
+<div style="height:916px;box-sizing:border-box;padding:14px 18px;background:#0B1120;border:1px solid #1E293B;border-radius:12px;display:flex;flex-direction:column;gap:12px">
+
+<header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #1E293B">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:44px;height:44px;border-radius:10px;background:#2563EB;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px">AI</div>
+<div><h1 style="margin:0;font-size:21px">Kiểm tra hành vi lái xe</h1><div style="color:#94A3B8">Công cụ hỗ trợ nhân viên an toàn xem lại chuyến đi của tài xế: lái bình thường, lái hung hăng hay có dấu hiệu buồn ngủ</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;background:#1E293B;border:1px solid #334155;border-radius:20px;padding:8px 16px"><span style="width:9px;height:9px;border-radius:50%;background:#22C55E"></span>Hệ thống sẵn sàng <span style="color:#94A3B8">| Bản thử nghiệm</span></div>
+</header>
+
+<div style="display:grid;grid-template-columns:340px minmax(0,1fr) 430px;gap:12px;flex-grow:1;min-height:0">
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<section style="background:#14264A;border:1px solid #1D4ED8;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;font-weight:700;color:#CBD5E1">CHUYẾN MẪU CÓ SẴN <span style="font-weight:400;color:#94A3B8">không cần tải file</span></div>
+<div style="font-weight:700;font-size:15px">Tài xế D6 · cao tốc · 26 km</div>
+<div style="color:#94A3B8;font-size:12px">Cảm biến + video, 15 phút 16 giây. Tài xế không có trong dữ liệu huấn luyện.</div>
+<button style="height:34px;border:0;border-radius:7px;background:#2563EB;color:#fff;font-weight:700;font-size:14px">Phân tích chuyến mẫu</button>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+<div style="font-weight:700;color:#CBD5E1">HOẶC TẢI CHUYẾN ĐI CỦA BẠN</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<label style="color:#94A3B8;font-size:12px">Mã tài xế<input placeholder="VD: TX-0123" style="width:100%;box-sizing:border-box;margin-top:3px;background:#1E293B;border:1px solid #334155;border-radius:6px;padding:6px 8px;color:#F1F5F9"></label>
+<label style="color:#94A3B8;font-size:12px">Biển số xe<input placeholder="VD: 30A-123.45" style="width:100%;box-sizing:border-box;margin-top:3px;background:#1E293B;border:1px solid #334155;border-radius:6px;padding:6px 8px;color:#F1F5F9"></label>
+</div>
+<button style="height:34px;border:1px dashed #475569;border-radius:8px;background:#1E293B;color:#93C5FD;font-weight:600">Chọn thư mục chuyến đi</button>
+<button style="height:32px;border:0;border-radius:7px;background:#334155;color:#CBD5E1;font-weight:700">Phân tích chuyến đi</button>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:12px 14px">
+<div style="font-weight:700;color:#CBD5E1;margin-bottom:8px">THÔNG TIN CHUYẾN</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+<div><div style="color:#94A3B8;font-size:11px">Tài xế</div><b>D6</b></div><div><div style="color:#94A3B8;font-size:11px">Biển số xe</div><b>—</b></div><div><div style="color:#94A3B8;font-size:11px">Thời lượng</div><b>15 phút 16 giây</b></div>
+<div><div style="color:#94A3B8;font-size:11px">Quãng đường</div><b>25.7 km</b></div><div><div style="color:#94A3B8;font-size:11px">Tốc độ cao nhất</div><b>128 km/h</b></div><div><div style="color:#94A3B8;font-size:11px">Phân tích được</div><b>100% chuyến</b></div>
+</div>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:12px 14px;flex-grow:1;display:flex;flex-direction:column;gap:7px">
+<div style="display:flex;justify-content:space-between;font-weight:700;color:#CBD5E1">KẾT LUẬN <span style="font-weight:400;color:#94A3B8">Kết hợp video + cảm biến</span></div>
+<div style="display:flex;gap:12px;align-items:center">
+<div style="border:2px solid #EF4444;background:rgba(239,68,68,.13);color:#F87171;border-radius:10px;padding:9px 11px;font-weight:800;font-size:15px;white-space:nowrap">Cần kiểm tra kỹ</div>
+<div style="color:#CBD5E1;font-size:12px">Phát hiện <b>15</b> đoạn lái hung hăng và <b>3</b> đoạn có dấu hiệu buồn ngủ.</div>
+</div>
+<div><div style="display:flex;justify-content:space-between;font-weight:700;color:#4ADE80"><span>Bình thường</span><span>41.9%</span></div><div style="height:8px;border-radius:4px;background:#1E293B"><div style="width:41.9%;height:8px;border-radius:4px;background:#22C55E"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-weight:700;color:#F87171"><span>Lái xe hung hăng</span><span>41.5%</span></div><div style="height:8px;border-radius:4px;background:#1E293B"><div style="width:41.5%;height:8px;border-radius:4px;background:#EF4444"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-weight:700;color:#FACC15"><span>Dấu hiệu buồn ngủ</span><span>16.6%</span></div><div style="height:8px;border-radius:4px;background:#1E293B"><div style="width:16.6%;height:8px;border-radius:4px;background:#EAB308"></div></div></div>
+</section>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:10px 14px">
+<div style="font-weight:700;color:#CBD5E1;margin-bottom:6px">XEM KẾT QUẢ THEO</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+<button style="height:32px;border:1px solid #3B82F6;border-radius:6px;background:#2563EB;color:#fff;font-weight:600">Kết hợp video + cảm biến</button>
+<button style="height:32px;border:1px solid #475569;border-radius:6px;background:#1E293B;color:#CBD5E1;font-weight:600">Chỉ video</button>
+<button style="height:32px;border:1px solid #475569;border-radius:6px;background:#1E293B;color:#CBD5E1;font-weight:600">Chỉ cảm biến</button>
+</div>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;font-weight:700;color:#CBD5E1">VIDEO HÀNH TRÌNH <span style="font-weight:400;color:#94A3B8">Thời điểm: 00:00 – 00:05</span></div>
+<div style="height:290px;border:1px solid #334155;border-radius:8px;background:#020617;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+<svg width="432" height="244" viewBox="0 0 432 244" role="img" aria-label="Hình minh hoạ khung hình đường cao tốc"><rect width="432" height="130" fill="#7DB7E8"/><rect y="130" width="432" height="114" fill="#4B5563"/><polygon points="0,130 150,130 0,200" fill="#8A7B5C"/><polygon points="432,130 290,130 432,205" fill="#8A7B5C"/><polygon points="205,132 227,132 330,244 100,244" fill="#374151"/><line x1="216" y1="140" x2="216" y2="244" stroke="#F8FAFC" stroke-width="4" stroke-dasharray="14,14"/><line x1="203" y1="132" x2="70" y2="244" stroke="#F8FAFC" stroke-width="3"/><line x1="229" y1="132" x2="362" y2="244" stroke="#F8FAFC" stroke-width="3"/><rect x="246" y="140" width="34" height="22" rx="4" fill="#B91C1C"/></svg>
+<div style="color:#94A3B8;font-size:12px">Khung hình giữa đoạn 00:00 – 00:05 (hình minh hoạ)</div>
+</div>
+<div style="display:flex;gap:6px"><button style="width:90px;height:28px;border:2px solid #fff;border-radius:5px;background:#1E293B;color:#fff">00:00</button><button style="width:90px;height:28px;border:1px solid #334155;border-radius:5px;background:#1E293B;color:#CBD5E1">00:05</button><button style="width:90px;height:28px;border:1px solid #334155;border-radius:5px;background:#1E293B;color:#CBD5E1">00:10</button><button style="width:90px;height:28px;border:1px solid #334155;border-radius:5px;background:#1E293B;color:#CBD5E1">00:15</button></div>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:10px 14px">
+<div style="font-weight:700;color:#CBD5E1;margin-bottom:6px">DIỄN BIẾN TRONG CHUYẾN ĐI</div>
+<div style="display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid #334155">
+<div style="flex-grow:1;background:#EAB308"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EAB308"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EAB308"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EAB308"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EAB308"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EAB308"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EAB308"></div><div style="flex-grow:1;background:#EAB308"></div><div style="flex-grow:1;background:#EAB308"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#EF4444"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div><div style="flex-grow:1;background:#22C55E"></div>
+</div>
+<div style="display:flex;justify-content:space-between;color:#94A3B8;font-size:12px;margin-top:3px"><span>00:00</span><span>03:49</span><span>07:38</span><span>11:27</span><span>15:16</span></div>
+<div style="display:flex;gap:16px;font-size:12px;margin-top:4px"><span><span style="display:inline-block;width:10px;height:10px;background:#22C55E;margin-right:5px"></span>Bình thường</span><span><span style="display:inline-block;width:10px;height:10px;background:#EF4444;margin-right:5px"></span>Lái xe hung hăng</span><span><span style="display:inline-block;width:10px;height:10px;background:#EAB308;margin-right:5px"></span>Dấu hiệu buồn ngủ</span><span><span style="display:inline-block;width:10px;height:10px;background:#475569;margin-right:5px"></span>Thiếu dữ liệu</span></div>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:10px 14px;flex-grow:1">
+<div style="display:flex;justify-content:space-between;font-weight:700;color:#CBD5E1;margin-bottom:4px">CÁC ĐOẠN CẦN XEM LẠI <span style="font-weight:400;color:#94A3B8">18 đoạn</span></div>
+<div style="display:grid;grid-template-columns:80px 1fr 80px 120px 80px;gap:4px 8px;align-items:center;font-size:12.5px">
+<span style="color:#94A3B8">Thời điểm</span><span style="color:#94A3B8">Hành vi</span><span style="color:#94A3B8">Kéo dài</span><span style="color:#94A3B8">AI chắc chắn</span><span></span>
+<b style="color:#38BDF8">00:00</b><b style="color:#FACC15">Dấu hiệu buồn ngủ</b><span>5 giây</span><span style="color:#FACC15">Trung bình 61%</span><button style="height:22px;border:0;border-radius:5px;background:#2563EB;color:#fff">Đang xem</button>
+<b style="color:#38BDF8">00:55</b><b style="color:#FACC15">Dấu hiệu buồn ngủ</b><span>5 giây</span><span style="color:#FACC15">Trung bình 61%</span><button style="height:22px;border:1px solid #475569;border-radius:5px;background:#1E293B;color:#93C5FD">Xem</button>
+<b style="color:#38BDF8">02:11</b><b style="color:#F87171">Lái xe hung hăng</b><span>5 giây</span><span style="color:#FACC15">Trung bình 72%</span><button style="height:22px;border:1px solid #475569;border-radius:5px;background:#1E293B;color:#93C5FD">Xem</button>
+</div>
+</section>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;font-weight:700;color:#CBD5E1">CHI TIẾT ĐOẠN ĐANG XEM <span style="font-weight:400;color:#94A3B8">00:00 – 00:05</span></div>
+<b>Tốc độ xe <span style="font-weight:400;color:#94A3B8">(km/h)</span></b>
+<svg width="400" height="118" viewBox="0 0 400 118" role="img" aria-label="Biểu đồ tốc độ"><rect x="34" y="4" width="360" height="96" fill="#090D16" stroke="#334155"/><rect x="34" y="4" width="46" height="96" fill="rgba(59,130,246,.25)"/><polyline fill="none" stroke="#38BDF8" stroke-width="2" points="34,44 80,38 130,32 180,29 230,26 280,25 330,23 394,19"/><g fill="#94A3B8" font-size="10"><text x="8" y="12">100</text><text x="14" y="56">50</text><text x="20" y="100">0</text><text x="34" y="114">00:00</text><text x="365" y="114">00:35</text></g></svg>
+<b>Độ mạnh chuyển động <span style="font-weight:400;color:#94A3B8">(phanh, tăng tốc, đánh lái, xóc)</span></b>
+<svg width="400" height="118" viewBox="0 0 400 118" role="img" aria-label="Biểu đồ độ mạnh chuyển động"><rect x="34" y="4" width="360" height="96" fill="#090D16" stroke="#334155"/><rect x="34" y="4" width="46" height="96" fill="rgba(59,130,246,.25)"/><polyline fill="none" stroke="#A78BFA" stroke-width="1.6" points="34,70 44,84 54,66 64,88 74,74 84,90 94,60 104,82 114,72 124,86 134,55 144,80 154,76 164,92 174,64 184,84 194,70 204,88 214,58 224,78 234,86 244,68 254,90 264,72 274,52 284,82 294,74 304,88 314,66 324,80 334,86 344,70 354,90 364,76 374,62 384,84 394,74"/><g fill="#94A3B8" font-size="10"><text x="2" y="12">0.20g</text><text x="2" y="56">0.10g</text><text x="2" y="100">0.00g</text></g></svg>
+<b>Mức độ AI nghi ngờ <span style="font-weight:400;color:#94A3B8">(đường ngang: ngưỡng 60%)</span></b>
+<svg width="400" height="118" viewBox="0 0 400 118" role="img" aria-label="Biểu đồ xác suất nghi ngờ"><rect x="34" y="4" width="360" height="96" fill="#090D16" stroke="#334155"/><rect x="34" y="4" width="46" height="96" fill="rgba(59,130,246,.25)"/><line x1="34" y1="42" x2="394" y2="42" stroke="#93C5FD" stroke-dasharray="5,4"/><polyline fill="none" stroke="#EAB308" stroke-width="2" points="34,41 80,41 80,66 140,66 140,76 210,76 210,72 260,72 260,70 320,70 320,76 394,76"/><polyline fill="none" stroke="#EF4444" stroke-width="2" points="34,89 80,89 80,86 140,86 140,72 210,72 210,96 260,96 260,80 320,80 320,54 394,54"/><g fill="#94A3B8" font-size="10"><text x="4" y="12">100%</text><text x="10" y="56">50%</text><text x="14" y="100">0%</text></g></svg>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:12px 14px;flex-grow:1;display:flex;flex-direction:column;gap:7px">
+<div style="font-weight:700;color:#CBD5E1">GỢI Ý CHO NHÂN VIÊN KIỂM TRA</div>
+<div style="background:#1E293B;border-radius:5px;padding:8px 10px">Xem lại <b>15</b> đoạn lái hung hăng. Đoạn dài nhất lúc 04:51, kéo dài 10 giây.</div>
+<div style="background:#1E293B;border-radius:5px;padding:8px 10px">Xem lại <b>3</b> đoạn có dấu hiệu buồn ngủ. Đoạn dài nhất lúc 00:55.</div>
+<div style="background:#1E293B;border-radius:5px;padding:8px 10px">Các cách phân tích cho kết luận khác nhau. Nên xem trực tiếp khung hình.</div>
+<div style="background:#1E293B;border-radius:5px;padding:8px 10px">Kết quả AI chỉ để tham khảo.</div>
+</section>
+</div>
+</div>
+</div>
+</div>
+</div></div></section>
+<section id="ban-dau"><h2 class="board">2. Màn hình ban đầu</h2>
+<div class="frame" data-w="1600" data-h="940"><div class="inner">
+<div style="width:1600px;height:940px;box-sizing:border-box;padding:12px;background:#020617;font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#F1F5F9;font-size:13px">
+<div style="height:916px;box-sizing:border-box;padding:14px 18px;background:#0B1120;border:1px solid #1E293B;border-radius:12px;display:flex;flex-direction:column;gap:12px">
+<header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #1E293B">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:44px;height:44px;border-radius:10px;background:#2563EB;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px">AI</div>
+<div><h1 style="margin:0;font-size:21px">Kiểm tra hành vi lái xe</h1><div style="color:#94A3B8">Công cụ hỗ trợ nhân viên an toàn xem lại chuyến đi của tài xế</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;background:#1E293B;border:1px solid #334155;border-radius:20px;padding:8px 16px"><span style="width:9px;height:9px;border-radius:50%;background:#22C55E"></span>Hệ thống sẵn sàng <span style="color:#94A3B8">| Bản thử nghiệm</span></div>
+</header>
+<div style="display:grid;grid-template-columns:340px minmax(0,1fr) 430px;gap:12px;flex-grow:1">
+<div style="display:flex;flex-direction:column;gap:12px">
+<section style="background:#14264A;border:1px solid #1D4ED8;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px">
+<div style="font-weight:700;color:#CBD5E1">CHUYẾN MẪU CÓ SẴN</div>
+<div style="font-weight:700;font-size:15px">Tài xế D6 · cao tốc · 26 km</div>
+<div style="color:#94A3B8">Dữ liệu cảm biến và video. Không cần tải tệp.</div>
+<button style="height:44px;border:0;border-radius:7px;background:#2563EB;color:#fff;font-weight:700;font-size:15px">Phân tích chuyến mẫu</button>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700;color:#CBD5E1">HOẶC TẢI CHUYẾN ĐI CỦA BẠN</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<label style="color:#94A3B8">Mã tài xế<input placeholder="VD: TX-0123" style="width:100%;box-sizing:border-box;margin-top:4px;height:34px;background:#1E293B;border:1px solid #334155;border-radius:6px;padding:0 9px;color:#F1F5F9"></label>
+<label style="color:#94A3B8">Biển số xe<input placeholder="VD: 30A-123.45" style="width:100%;box-sizing:border-box;margin-top:4px;height:34px;background:#1E293B;border:1px solid #334155;border-radius:6px;padding:0 9px;color:#F1F5F9"></label>
+</div>
+<button style="height:44px;border:1px dashed #64748B;border-radius:8px;background:#1E293B;color:#93C5FD;font-weight:600">Chọn thư mục chuyến đi</button>
+<div style="color:#94A3B8;line-height:1.7">Cảm biến chuyển động (bắt buộc): chưa có<br>GPS (không bắt buộc): chưa có<br>Video hành trình (không bắt buộc): chưa có</div>
+<div style="color:#94A3B8;font-size:12px">Giới hạn: tệp cảm biến, GPS tối đa 20 MB; video tối đa 300 MB.</div>
+<button disabled="disabled" style="height:44px;border:0;border-radius:7px;background:#334155;color:#94A3B8;font-weight:700">Phân tích chuyến đi</button>
+</section>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:14px">
+<div style="font-weight:700;color:#CBD5E1;margin-bottom:8px">XEM KẾT QUẢ THEO</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;opacity:.55"><button disabled="disabled" style="height:34px;border:1px solid #475569;border-radius:6px;background:#1E293B;color:#CBD5E1">Kết hợp video + cảm biến</button><button disabled="disabled" style="height:34px;border:1px solid #475569;border-radius:6px;background:#1E293B;color:#CBD5E1">Chỉ video</button><button disabled="disabled" style="height:34px;border:1px solid #475569;border-radius:6px;background:#1E293B;color:#CBD5E1">Chỉ cảm biến</button></div>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700;color:#CBD5E1">VIDEO HÀNH TRÌNH</div>
+<div style="height:340px;border:1px solid #334155;border-radius:8px;background:#020617;display:flex;align-items:center;justify-content:center;color:#94A3B8">Chọn chuyến mẫu hoặc tải chuyến đi kèm video để xem khung hình.</div>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:14px"><div style="font-weight:700;color:#CBD5E1;margin-bottom:14px">DIỄN BIẾN TRONG CHUYẾN ĐI</div><div style="text-align:center;color:#94A3B8;padding:14px">Chưa có chuyến đi nào được phân tích.</div></section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:14px;flex-grow:1"><div style="font-weight:700;color:#CBD5E1;margin-bottom:14px">CÁC ĐOẠN CẦN XEM LẠI</div><div style="text-align:center;color:#94A3B8;padding:14px">Chưa có kết quả.</div></section>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:14px"><div style="font-weight:700;color:#CBD5E1;margin-bottom:14px">CHI TIẾT ĐOẠN ĐANG XEM</div><div style="text-align:center;color:#94A3B8;padding:60px 14px">Chọn một đoạn trong danh sách hoặc bấm vào thanh diễn biến.</div></section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:14px"><div style="font-weight:700;color:#CBD5E1;margin-bottom:10px">GỢI Ý CHO NHÂN VIÊN KIỂM TRA</div><div style="background:#1E293B;border-radius:5px;padding:10px">Phân tích một chuyến đi để nhận gợi ý.</div></section>
+</div>
+</div>
+</div>
+</div>
+</div></div></section>
+<section id="he-thong"><h2 class="board">3. Hệ thống thiết kế</h2>
+<div class="frame" data-w="1600" data-h="940"><div class="inner">
+<div style="width:1600px;height:940px;box-sizing:border-box;padding:40px 48px;background:#0B1120;font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#F1F5F9;display:flex;flex-direction:column;gap:30px">
+<h1 style="margin:0;font-size:30px">Hệ thống thiết kế</h1>
+<div>
+<h2 style="margin:0 0 12px;font-size:18px;color:#CBD5E1">Màu sắc</h2>
+<div style="display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:14px">
+<div style="height:104px;border-radius:12px;border:1px solid #334155;background:#0B1120;color:#FFFFFF;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:16px">Nền khung</b><div style="font-size:13px">--bg · #0B1120</div></div><div style="height:104px;border-radius:12px;border:1px solid #334155;background:#111827;color:#FFFFFF;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:16px">Nền khối</b><div style="font-size:13px">--panel · #111827</div></div><div style="height:104px;border-radius:12px;border:1px solid #334155;background:#1F2937;color:#FFFFFF;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:16px">Đường kẻ</b><div style="font-size:13px">--line · #1F2937</div></div><div style="height:104px;border-radius:12px;border:1px solid #334155;background:#1E293B;color:#FFFFFF;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:16px">Nền phụ</b><div style="font-size:13px">--soft · #1E293B</div></div><div style="height:104px;border-radius:12px;border:1px solid #334155;background:#94A3B8;color:#0B1120;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:16px">Chữ phụ</b><div style="font-size:13px">--muted · #94A3B8</div></div><div style="height:104px;border-radius:12px;border:1px solid #334155;background:#F1F5F9;color:#0B1120;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:16px">Chữ chính</b><div style="font-size:13px">--text · #F1F5F9</div></div><div style="height:104px;border-radius:12px;border:1px solid #334155;background:#2563EB;color:#FFFFFF;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:16px">Hành động</b><div style="font-size:13px">--accent · #2563EB</div></div><div style="height:104px;border-radius:12px;border:1px solid #334155;background:#22C55E;color:#052E16;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:16px">Bình thường</b><div style="font-size:13px">--normal · #22C55E</div></div><div style="height:104px;border-radius:12px;border:1px solid #334155;background:#EF4444;color:#0B1120;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:16px">Hung hăng</b><div style="font-size:13px">--aggr · #EF4444</div></div><div style="height:104px;border-radius:12px;border:1px solid #334155;background:#EAB308;color:#0B1120;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:16px">Buồn ngủ</b><div style="font-size:13px">--drowsy · #EAB308</div></div><div style="height:104px;border-radius:12px;border:1px solid #334155;background:#475569;color:#FFFFFF;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:16px">Thiếu dữ liệu</b><div style="font-size:13px">--invalid · #475569</div></div><div style="height:104px;border-radius:12px;border:1px solid #334155;background:#2B3648;color:#FFFFFF;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:16px">Không kết quả</b><div style="font-size:13px">--none · #2B3648</div></div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:24px">
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:18px;color:#CBD5E1">Kiểu chữ</h2>
+<div style="font-size:19px;font-weight:800">Tiêu đề trang · 19px đậm 800</div>
+<div style="font-size:13px;font-weight:700;color:#CBD5E1">TIÊU ĐỀ KHỐI · 13PX ĐẬM</div>
+<div style="font-size:14px">Nội dung · 14px thường</div>
+<div style="font-size:12.5px;color:#94A3B8">Chữ phụ và hướng dẫn · 12.5px</div>
+<div style="color:#94A3B8;font-size:12.5px">Phông: Segoe UI, Roboto, Arial</div>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:18px;color:#CBD5E1">Nút và ô nhập</h2>
+<button style="height:44px;border:0;border-radius:7px;background:#2563EB;color:#fff;font-weight:700;font-size:15px">Nút chính</button>
+<button disabled="disabled" style="height:44px;border:0;border-radius:7px;background:#334155;color:#94A3B8;font-weight:700">Nút chính bị khoá</button>
+<button style="height:44px;border:1px solid #475569;border-radius:5px;background:#1E293B;color:#93C5FD;font-weight:600">Nút phụ</button>
+<button style="height:44px;border:1px dashed #64748B;border-radius:8px;background:#1E293B;color:#93C5FD;font-weight:600">Vùng chọn thư mục</button>
+<label style="color:#94A3B8;font-size:13px">Ô nhập<input placeholder="VD: TX-0123" style="width:100%;box-sizing:border-box;margin-top:4px;height:40px;background:#1E293B;border:1px solid #334155;border-radius:6px;padding:0 9px;color:#F1F5F9"></label>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:18px;color:#CBD5E1">Trạng thái</h2>
+<div style="border:2px solid #22C55E;background:rgba(34,197,94,.13);color:#4ADE80;border-radius:10px;padding:10px;font-weight:800">Lái xe ổn định</div>
+<div style="border:2px solid #EAB308;background:rgba(234,179,8,.13);color:#FACC15;border-radius:10px;padding:10px;font-weight:800">Cần chú ý</div>
+<div style="border:2px solid #EF4444;background:rgba(239,68,68,.13);color:#F87171;border-radius:10px;padding:10px;font-weight:800">Cần kiểm tra kỹ</div>
+<div style="background:rgba(239,68,68,.12);border:1px solid #EF4444;color:#FCA5A5;border-radius:7px;padding:9px 10px">Thông báo lỗi: Chuyến đi quá ngắn.</div>
+<div style="background:rgba(234,179,8,.10);border:1px solid #EAB308;color:#FDE68A;border-radius:7px;padding:9px 10px">Cảnh báo: không có video.</div>
+</section>
+</div>
+</div>
+</div></div></section>
+<section id="man-hinh-hep"><h2 class="board">4. Màn hình hẹp</h2>
+<div class="frame" data-w="390" data-h="940"><div class="inner">
+<div style="width:390px;height:940px;box-sizing:border-box;padding:12px 16px;background:#0B1120;font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#F1F5F9;font-size:14px;display:flex;flex-direction:column;gap:12px">
+<header style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #1E293B">
+<div style="width:40px;height:40px;border-radius:10px;background:#2563EB;display:flex;align-items:center;justify-content:center;font-weight:800">AI</div>
+<div><h1 style="margin:0;font-size:17px">Kiểm tra hành vi lái xe</h1><div style="color:#94A3B8;font-size:12px">Hệ thống sẵn sàng</div></div>
+</header>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700;color:#CBD5E1">KẾT LUẬN</div>
+<div style="border:2px solid #EF4444;background:rgba(239,68,68,.13);color:#F87171;border-radius:10px;padding:10px;font-weight:800;text-align:center">Cần kiểm tra kỹ</div>
+<div style="color:#CBD5E1">Phát hiện <b>15</b> đoạn lái hung hăng và <b>3</b> đoạn có dấu hiệu buồn ngủ.</div>
+<div><div style="display:flex;justify-content:space-between;font-weight:700;color:#4ADE80"><span>Bình thường</span><span>41.9%</span></div><div style="height:9px;border-radius:5px;background:#1E293B"><div style="width:41.9%;height:9px;border-radius:5px;background:#22C55E"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-weight:700;color:#F87171"><span>Lái xe hung hăng</span><span>41.5%</span></div><div style="height:9px;border-radius:5px;background:#1E293B"><div style="width:41.5%;height:9px;border-radius:5px;background:#EF4444"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-weight:700;color:#FACC15"><span>Dấu hiệu buồn ngủ</span><span>16.6%</span></div><div style="height:9px;border-radius:5px;background:#1E293B"><div style="width:16.6%;height:9px;border-radius:5px;background:#EAB308"></div></div></div>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:12px 14px">
+<div style="font-weight:700;color:#CBD5E1;margin-bottom:8px">XEM KẾT QUẢ THEO</div>
+<div style="display:flex;flex-direction:column;gap:6px"><button style="height:44px;border:1px solid #3B82F6;border-radius:6px;background:#2563EB;color:#fff;font-weight:600">Kết hợp video + cảm biến</button><button style="height:44px;border:1px solid #475569;border-radius:6px;background:#1E293B;color:#CBD5E1;font-weight:600">Chỉ video</button><button style="height:44px;border:1px solid #475569;border-radius:6px;background:#1E293B;color:#CBD5E1;font-weight:600">Chỉ cảm biến</button></div>
+</section>
+<section style="background:#111827;border:1px solid #1F2937;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+<div style="font-weight:700;color:#CBD5E1">ĐOẠN CẦN XEM LẠI</div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span><b style="color:#38BDF8">00:00</b> <b style="color:#FACC15">Buồn ngủ</b> 61%</span><button style="width:70px;height:44px;border:0;border-radius:6px;background:#2563EB;color:#fff">Xem</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span><b style="color:#38BDF8">02:11</b> <b style="color:#F87171">Hung hăng</b> 72%</span><button style="width:70px;height:44px;border:1px solid #475569;border-radius:6px;background:#1E293B;color:#93C5FD">Xem</button></div>
+</section>
+<div style="color:#94A3B8;font-size:12px">Kết quả AI chỉ để tham khảo. Số liệu trong hình là dữ liệu minh hoạ.</div>
+</div>
+</div></div></section>
+</main>
+<script>
+// Thu nhỏ từng màn hình cho vừa bề rộng cửa sổ (không phóng to quá kích thước gốc)
+function fit(){document.querySelectorAll('.frame').forEach(function(f){
+var w=+f.dataset.w,h=+f.dataset.h,s=Math.min(1,f.parentElement.clientWidth/(w+2)),i=f.firstElementChild;
+i.style.transform='scale('+s+')';i.style.width=w+'px';f.style.width=(w*s)+'px';f.style.height=(h*s)+'px';f.style.overflow='hidden';});}
+window.addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
