@@ -1,8 +1,8 @@
-# Image for the Checking-Driver web service (FastAPI, CPU).
+# Image for the AI security-monitoring web service (violence detection, FastAPI, CPU).
 #
 # What is inside : Python 3.11, the libraries of requirements-docker.txt (CPU torch), the web code.
-# What is NOT inside: model weights, the demo trip (raw UAH-DriveSet files), any token.
-#   The app downloads weights and demo from private Hugging Face repos at start-up when HF_TOKEN is set.
+# What is NOT inside: model weights (5 x 229 MB), any video, any token.
+#   The app downloads the weights from a private Hugging Face repo at start-up when HF_TOKEN is set.
 #
 # Build : docker build -t checking-driver:dev web
 # Run   : docker run --rm -p 7860:7860 --env-file web/.env.local checking-driver:dev
@@ -29,8 +29,8 @@ RUN pip install --user -r requirements-docker.txt
 # Layer 2: the code. It changes often, so it comes last.
 COPY --chown=user . .
 
-# Empty folders owned by the user: the app downloads weights/demo into them at start-up.
-RUN mkdir -p weights demo
+# Empty folder owned by the user: the app downloads weights into it at start-up.
+RUN mkdir -p weights
 
 EXPOSE 7860
 

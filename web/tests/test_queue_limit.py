@@ -1,71 +1,30 @@
-"""T04. The queue is full: the next request is refused, and the service recovers (Automation, API).
+"""At most MAX_PENDING requests waiting or running; the next one gets 429 right away."""
+import threading
 
-`gate` (conftest.py) makes the analysis block until the test releases it, so the test is deterministic and has no sleeps.
-"""
-import glob
-import tempfile
-import time
-
-import pytest
-from fastapi.testclient import TestClient
-
-import app as web
-from synthetic import upload_files, wait_for_job
+import synthetic
 
 
-@pytest.fixture(scope='module')
-def client():
-    return TestClient(web.app)
+def test_flood_gets_429(client, fake_model, monkeypatch):
+    import app as app_module
+    import inference
 
+    gate = threading.Event()
 
-def _submit(client):
-    return client.post('/api/analyze', files=upload_files())
+    def slow(self, path, progress=lambda m: None, gpu_fn=None):
+        gate.wait(10)
+        return {'duration': 5, 'windows': [], 'segments': []}
 
-
-def _wait_until(cond, timeout=10.0):
-    deadline = time.time() + timeout
-    while time.time() < deadline:
-        if cond():
-            return
-        time.sleep(0.01)
-    raise AssertionError('condition not reached in time')
-
-
-def test_the_request_after_max_pending_is_refused_with_429(client, gate):
-    accepted = [_submit(client) for _ in range(web.MAX_PENDING)]
-    assert [r.status_code for r in accepted] == [200] * web.MAX_PENDING
-    refused = _submit(client)
-    assert refused.status_code == 429
-    assert 'bận' in refused.json()['detail']
-
-
-def test_only_one_job_runs_the_others_wait_with_a_queue_position(client, gate):
-    ids = [_submit(client).json()['job_id'] for _ in range(web.MAX_PENDING)]
-    _wait_until(lambda: gate.state['started'] == 1)
-    states = [client.get(f'/api/job/{j}').json() for j in ids]
-    assert [s['status'] for s in states] == ['running', 'queued', 'queued']
-    assert [s['queue_position'] for s in states[1:]] == [1, 2]
-    assert gate.state['started'] == 1                           # one worker thread, so one analysis at a time
-
-
-def test_after_the_queue_drains_new_requests_are_accepted_again(client, gate):
-    ids = [_submit(client).json()['job_id'] for _ in range(web.MAX_PENDING)]
-    assert _submit(client).status_code == 429
+    monkeypatch.setattr(inference.Detector, 'analyze', slow)
+    video = synthetic.make_video()
+    codes = [client.post('/api/analyze', files={'video': ('a.mp4', video, 'video/mp4')}).status_code
+             for _ in range(app_module.MAX_PENDING + 2)]
     gate.set()
-    for j in ids:
-        assert wait_for_job(client, j)[0]['status'] == 'done'
-    assert _submit(client).status_code == 200
+    assert codes[:app_module.MAX_PENDING] == [200] * app_module.MAX_PENDING
+    assert codes[app_module.MAX_PENDING:] == [429, 429]
 
 
-def test_a_refused_request_does_not_use_up_a_slot_or_leave_files_behind(client, gate):
-    before = set(glob.glob(f'{tempfile.gettempdir()}/trip_*'))
-    for _ in range(web.MAX_PENDING):
-        _submit(client)
-    for _ in range(5):
-        assert _submit(client).status_code == 429
-    assert len(web.JOBS) == web.MAX_PENDING
-    assert set(glob.glob(f'{tempfile.gettempdir()}/trip_*')) == before
-
-
-def test_the_limit_matches_the_documented_value():
-    assert web.MAX_PENDING == 3
+def test_upload_slots_are_released_after_errors(client, fake_model):
+    import app as app_module
+    for _ in range(app_module.MAX_PENDING + 3):
+        r = client.post('/api/analyze', files={'video': ('a.exe', b'x', 'application/octet-stream')})
+        assert r.status_code == 400          # never 429: a rejected upload must free its slot

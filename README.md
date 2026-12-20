@@ -1,5 +1,7 @@
 # DuST + DINOv3 for Driving-Behaviour Recognition
 
+> **Update (web demo).** The `web/` application, its Docker image and the Hugging Face Space `huy-le/Checking-Driver` now run an **AI violence-detection security console** (Dual Swin, video + audio), not the driving-behaviour demo. The driving-behaviour web demo described below is kept in git history under the tag `driver-v1`. The research code in this repository (DuST + DINOv3 training on UAH-DriveSet) is unchanged. See `web/README.md` for the new app.
+
 This project replaces the video encoder of **DuST** (Dual Swin Transformer) with a **pretrained DINOv3 ViT-S/16** and trains the model on real dash-cam video and accelerometer data from **UAH-DriveSet**. The goal is to classify driving behaviour as Normal, Aggressive or Drowsy. It builds on the upstream [DuST repository](https://github.com/datadrivenwheels/DUST) (Shi et al., CVPRW 2024).
 
 **Status: research prototype.** The integration runs end to end:
