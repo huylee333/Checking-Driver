@@ -14,8 +14,7 @@ if WEB_DIR not in sys.path:
 os.environ['WEIGHTS_DIR'] = os.path.join(tempfile.mkdtemp(prefix='vd_test_'), 'weights')
 os.environ.pop('HF_TOKEN', None)
 
-import numpy as np  # noqa: E402
-import pytest  # noqa: E402
+import pytest  # noqa: E402  (chỉ pytest: bước test hệ thống trên CI không cài numpy/torch)
 
 
 @pytest.fixture
@@ -29,6 +28,8 @@ def client():
 def fake_model(monkeypatch):
     """Pretend the model is loaded. Only the neural network is replaced (analyze returns what summarize() would
     produce from the probabilities in `fake.p`); upload checks, queue, limits and the API run for real."""
+    import numpy as np
+
     import app as app_module
     import inference
 
