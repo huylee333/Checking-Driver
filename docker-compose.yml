@@ -12,6 +12,7 @@
 # Why only ONE service: the web app is a single self-contained process (API + web page + model
 # inference in one Python program, jobs kept in memory, no database, no external queue).
 # It cannot simply be copied into several containers: see the CI/CD report, step 2.11.
+# (The web is now the violence-detection app; the driver-behaviour version is the git tag driver-v1.)
 services:
   web:
     build:
@@ -25,11 +26,9 @@ services:
       - path: ./web/.env.local        # holds HF_TOKEN=... (never committed, never copied into the image)
         required: false               # without it the web still starts, just without the model
     volumes:
-      # Keep the ~1.6 GB of downloaded weights between runs, so only the first start is slow.
+      # Keep the ~1.1 GB of downloaded weights between runs, so only the first start is slow.
       - weights:/home/user/app/weights
-      - demo:/home/user/app/demo
     restart: unless-stopped           # start again after a crash or a reboot, unless stopped by hand
 
 volumes:
   weights:
-  demo:

@@ -3,6 +3,7 @@
 # does not need to match the Space's Python 3.10. Pinning means a build next month installs the exact same
 # code we tested, instead of silently picking up whatever the newest release happens to be that day.
 numpy==2.4.6
+av==18.1.1
 fastapi==0.162.7
 uvicorn==0.54.0
 python-multipart==0.0.33

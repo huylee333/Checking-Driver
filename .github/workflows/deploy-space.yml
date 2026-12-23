@@ -1,0 +1,79 @@
+name: deploy-space
+
+# Đẩy thư mục web/ lên Hugging Face Space "huy-le/Checking-Driver" mỗi khi main thay đổi.
+# Cần 1 secret trong GitHub: HF_SPACE_TOKEN = token Hugging Face quyền GHI vào Space đó (fine-grained, chỉ Space này).
+# Chưa có secret thì workflow báo "bỏ qua" và vẫn xanh, không làm hỏng CI.
+# Weights (violence/fold*.pt) KHÔNG nằm trong git: Space tự tải bằng HF_TOKEN (secret của Space, quyền đọc).
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/deploy-space.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-space
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SPACE_ID: huy-le/Checking-Driver
+
+jobs:
+  deploy:
+    name: upload web/ to the Space
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check the token exists
+        id: gate
+        env:
+          HF_SPACE_TOKEN: ${{ secrets.HF_SPACE_TOKEN }}
+        run: |
+          if [ -z "$HF_SPACE_TOKEN" ]; then
+            echo "::notice::HF_SPACE_TOKEN chưa được đặt, bỏ qua bước deploy lên Space."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Get the code
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python 3.11
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+
+      - name: Upload to the Space
+        if: steps.gate.outputs.run == 'true'
+        env:
+          HF_SPACE_TOKEN: ${{ secrets.HF_SPACE_TOKEN }}
+        run: |
+          python -m pip install -q huggingface_hub
+          python - <<'EOF'
+          import os
+          from huggingface_hub import HfApi
+          r = HfApi(token=os.environ["HF_SPACE_TOKEN"]).upload_folder(
+              repo_id=os.environ["SPACE_ID"], repo_type="space", folder_path="web",
+              ignore_patterns=["tests/*", "weights/*", "__pycache__/*", "*.pyc", ".pytest_cache/*", ".ruff_cache/*"],
+              commit_message=f"Deploy from GitHub {os.environ['GITHUB_SHA'][:7]}")
+          print("uploaded:", r)
+          EOF
+
+      - name: Wait until the Space answers
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          sleep 60
+          code=000
+          for i in $(seq 1 40); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://huy-le-checking-driver.hf.space/api/status || true)
+            [ "$code" = "200" ] && break
+            sleep 10
+          done
+          echo "Space /api/status -> HTTP $code"
+          test "$code" = "200"
+          curl -fs https://huy-le-checking-driver.hf.space/api/status

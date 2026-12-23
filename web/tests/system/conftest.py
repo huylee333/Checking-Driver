@@ -7,7 +7,6 @@ import uuid
 
 import pytest
 
-from ai_fixture import demo_run  # noqa: F401  (session fixture shared by the AI system tests)
 from docker_helpers import IMAGE, Container, docker
 
 
@@ -26,7 +25,7 @@ def start_container():
     started = []
 
     def start(*args):
-        name = 'cdtest-' + uuid.uuid4().hex[:8]
+        name = 'vdtest-' + uuid.uuid4().hex[:8]
         docker('run', '-d', '--name', name, '-p', '127.0.0.1::7860', *args, IMAGE)
         started.append(name)
         return Container(name)
@@ -34,22 +33,6 @@ def start_container():
     yield start
     for name in started:
         docker('rm', '-f', name, check=False)
-
-
-@pytest.fixture
-def volume():
-    """A new named volume, deleted at the end of the test."""
-    names = []
-
-    def make():
-        name = 'cdtest-vol-' + uuid.uuid4().hex[:8]
-        docker('volume', 'create', name)
-        names.append(name)
-        return name
-
-    yield make
-    for name in names:
-        docker('volume', 'rm', '-f', name, check=False)
 
 
 @pytest.fixture(autouse=True)

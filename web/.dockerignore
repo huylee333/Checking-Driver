@@ -4,11 +4,9 @@
 #
 # IMPORTANT: unlike .gitignore, a pattern here is matched from the root of the build folder only.
 # "*.pkl" would hide ./a.pkl but NOT ./sub/a.pkl. Use the "**/" prefix to match at any depth.
-# (A deliberate test with fake files in a sub-folder caught this mistake; see the CI/CD report, step 2.4.)
 
-# Private data and secrets, at any depth
+# Model weights, videos and secrets, at any depth
 **/weights/
-**/demo/
 **/.env
 **/.env.*
 **/*.pth
@@ -16,11 +14,13 @@
 **/*.pkl
 **/*.npz
 **/*.mp4
-**/RAW_*
+**/*.mov
+**/*.mkv
+**/*.avi
+**/*.webm
 
 # Not needed at run time
 tests/
-tools/
 requirements-dev.txt
 ruff.toml
 **/__pycache__/
